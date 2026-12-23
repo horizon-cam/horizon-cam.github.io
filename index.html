@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Horizon Cam — 실시간 해넘이·일출·바다 CCTV</title>
-<meta name="description" content="한국 서해·해남 해넘이와 바다를 한눈에 보는 실시간 CCTV 뷰어. 꽃지·만리포·대천·선유도·방아머리·대광·목포 대반동·부안 붉은노을 라이브.">
+<title>Horizon Cam — 한국·일본 실시간 일출·해넘이·수평선 라이브</title>
+<meta name="description" content="부안 붉은노을, 포항 호미곶, 강릉 강문해변, 제주 성산일출봉, 오키나와 미야기 해안 등 한국과 일본의 수평선·일출·해넘이 실시간 라이브 CCTV.">
 <style>
   :root {
     --ground: #F6F7F9;
@@ -44,9 +44,9 @@
     -webkit-tap-highlight-color: transparent;
   }
   .wrap {
-    max-width: 1040px;
+    max-width: 1120px;
     margin: 0 auto;
-    padding: 20px 16px calc(40px + env(safe-area-inset-bottom));
+    padding: 20px 16px calc(44px + env(safe-area-inset-bottom));
   }
   .topbar {
     display: flex;
@@ -81,8 +81,8 @@
     font-family: inherit;
     font-size: 13px;
     font-weight: 600;
-    min-height: 42px;
-    padding: 0 15px;
+    min-height: 40px;
+    padding: 0 14px;
     border-radius: 999px;
     cursor: pointer;
     transition: transform 120ms ease-out;
@@ -90,46 +90,152 @@
   .btn:active { transform: scale(0.96); }
   .btn.primary { background: var(--key); color: var(--on-key); }
   .btn.toggle-on { background: var(--live-bg); color: var(--live); }
-  .status-bar {
+  .filter-bar {
     display: flex;
-    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .chip {
+    appearance: none;
+    border: 0;
+    background: var(--card);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background 120ms ease-out;
+  }
+  .chip:active { transform: scale(0.96); }
+  .chip.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
     justify-content: space-between;
     gap: 8px;
-    font-size: 12.5px;
-    color: var(--quiet);
-    margin: 0 2px 14px;
+    margin: 20px 2px 10px;
     flex-wrap: wrap;
   }
-  .live-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 600;
-    color: var(--live);
+  .section-head h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
   }
-  .dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--live);
+  .section-head span {
+    font-size: 12.5px;
+    color: var(--quiet);
   }
-  .featured-card {
+  .yt-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .yt-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+  .yt-card {
     background: var(--card);
     border-radius: var(--radius-card);
     overflow: hidden;
-    margin-bottom: 14px;
+    min-width: 0;
+  }
+  .yt-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0F1115;
+  }
+  .yt-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .card-body {
+    padding: 12px 15px 14px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .card-meta { min-width: 0; }
+  .card-region {
+    font-size: 12px;
+    color: var(--quiet);
+    margin: 0 0 2px;
+  }
+  .card-name {
+    font-size: 15.5px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.3;
+  }
+  .card-note {
+    font-size: 12.5px;
+    color: var(--quiet);
+    margin: 3px 0 0;
+  }
+  .live-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--live-bg);
+    color: var(--live);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--live);
+  }
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (min-width: 740px) {
+    .photo-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+  }
+  .cam-card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    overflow: hidden;
     cursor: pointer;
+    min-width: 0;
     transition: transform 120ms ease-out;
   }
-  .featured-card:active { transform: scale(0.99); }
+  .cam-card:active { transform: scale(0.97); }
   .cam-media {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
     background: #14161B;
     overflow: hidden;
   }
-  .cam-media.square-ish { aspect-ratio: 4 / 3; }
   .cam-media img {
     display: block;
     width: 100%;
@@ -146,98 +252,18 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 12px;
-    font-size: 13px;
+    padding: 10px;
+    font-size: 12.5px;
     color: rgba(255, 255, 255, 0.72);
   }
   .cam-media.ready .cam-fallback { display: none; }
-  .cam-badge {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: rgba(17, 18, 20, 0.7);
-    color: #FFFFFF;
-    font-size: 11.5px;
-    font-weight: 600;
-    backdrop-filter: blur(4px);
-    z-index: 2;
-  }
-  .cam-body { padding: 12px 14px 14px; }
-  .featured-card .cam-body { padding: 14px 18px 16px; }
-  .cam-region { font-size: 12px; color: var(--quiet); margin: 0 0 2px; }
-  .cam-name { font-size: 15.5px; font-weight: 700; margin: 0; line-height: 1.3; }
-  .featured-card .cam-name { font-size: 19px; }
-  .cam-note { font-size: 12.5px; color: var(--quiet); margin: 4px 0 0; }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 18px;
-  }
-  @media (min-width: 740px) {
-    .grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-  }
-  .cam-card {
-    background: var(--card);
-    border-radius: var(--radius-card);
-    overflow: hidden;
-    cursor: pointer;
-    min-width: 0;
-    transition: transform 120ms ease-out;
-  }
-  .cam-card:active { transform: scale(0.97); }
-  .section-card {
-    background: var(--card);
-    border-radius: var(--radius-card);
-    padding: 18px;
-    margin-bottom: 14px;
-  }
-  .section-title { margin: 0 0 4px; font-size: 17px; font-weight: 700; }
-  .section-desc { margin: 0 0 12px; font-size: 13px; color: var(--quiet); }
-  .yt-wrap {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: var(--radius-inner);
-    overflow: hidden;
-    background: #0F1115;
-  }
-  .yt-wrap iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
-  .ext-list { display: flex; flex-direction: column; gap: 8px; }
-  .ext-link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    min-height: 52px;
-    padding: 10px 14px;
-    border-radius: var(--radius-inner);
-    background: var(--fill);
-    color: var(--text);
-    text-decoration: none;
-    transition: transform 120ms ease-out;
-  }
-  .ext-link:active { transform: scale(0.98); }
-  .ext-name { font-size: 14px; font-weight: 600; margin: 0; }
-  .ext-meta { font-size: 12px; color: var(--quiet); margin: 2px 0 0; }
-  .ext-arrow { font-size: 14px; color: var(--quiet); flex-shrink: 0; }
   .footnote {
-    margin: 14px 4px 0;
+    margin: 22px 4px 0;
     font-size: 12px;
     color: var(--quiet);
     line-height: 1.55;
   }
+  .hidden { display: none !important; }
   .modal {
     position: fixed;
     inset: 0;
@@ -275,11 +301,6 @@
     justify-content: center;
   }
   .modal-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .modal-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
 </style>
 </head>
 <body>
@@ -287,67 +308,49 @@
   <header class="topbar">
     <div class="title-group">
       <h1>🌅 Horizon Cam</h1>
-      <p class="subtitle">한국 서해·해남 해넘이와 바다를 한눈에 보는 실시간 CCTV</p>
+      <p class="subtitle">수평선·일출·해넘이가 탁 트인 한국·일본 실시간 라이브</p>
     </div>
     <div class="actions">
-      <button id="autoBtn" class="btn toggle-on" type="button">자동 2분</button>
+      <button id="autoBtn" class="btn toggle-on" type="button">사진 자동 2분</button>
       <button id="refreshBtn" class="btn primary" type="button">새로고침</button>
     </div>
   </header>
 
-  <div class="status-bar">
-    <span class="live-pill"><span class="dot"></span>해양수산부 연안포털 실시간 사진 · 유튜브 라이브</span>
-    <span id="updatedAt">불러오는 중...</span>
-  </div>
+  <nav class="filter-bar" aria-label="지역 선택">
+    <button class="chip active" data-filter="all" type="button">전체 보기</button>
+    <button class="chip" data-filter="kr-live" type="button">🇰🇷 한국 수평선·일출</button>
+    <button class="chip" data-filter="jp-live" type="button">🇯🇵 일본 바다·노을</button>
+    <button class="chip" data-filter="photos" type="button">📸 서해 해변 사진</button>
+  </nav>
 
-  <div id="featuredMount"></div>
-  <div id="gridMount" class="grid"></div>
-
-  <section class="section-card">
-    <h2 class="section-title">전북 부안 · 변산해수욕장 실시간 라이브</h2>
-    <p class="section-desc">유튜브 ‘부안 붉은노을 라이브’ — 움직이는 실시간 영상으로 노을을 감상할 수 있어요.</p>
-    <div class="yt-wrap">
-      <iframe
-        src="https://www.youtube.com/embed/XpaiUwKYc8w?rel=0"
-        title="부안 붉은노을 라이브"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen>
-      </iframe>
+  <section id="sec-kr">
+    <div class="section-head">
+      <h2>🇰🇷 한국 수평선 · 일출 · 노을 라이브</h2>
+      <span>24시간 실시간 유튜브 영상</span>
     </div>
+    <div id="krLiveMount" class="yt-grid"></div>
   </section>
 
-  <section class="section-card">
-    <h2 class="section-title">추가 공식 CCTV 채널</h2>
-    <p class="section-desc">국립공원·교통정보센터·바다 CCTV 지도 바로가기</p>
-    <div class="ext-list">
-      <a class="ext-link" href="https://www.knps.or.kr" target="_blank" rel="noopener">
-        <div>
-          <p class="ext-name">태안해안 학암포 · 변산반도 죽막탐방로</p>
-          <p class="ext-meta">국립공원공단 · 홍보미디어센터 → 영상자료 → 실시간영상</p>
-        </div>
-        <span class="ext-arrow">↗</span>
-      </a>
-      <a class="ext-link" href="https://www.its.go.kr/map/cctv" target="_blank" rel="noopener">
-        <div>
-          <p class="ext-name">만리포 도로 실시간 영상</p>
-          <p class="ext-meta">국가교통정보센터 ITS · ‘만리포’ 검색</p>
-        </div>
-        <span class="ext-arrow">↗</span>
-      </a>
-      <a class="ext-link" href="https://badagaja.com/cctv/" target="_blank" rel="noopener">
-        <div>
-          <p class="ext-name">전국 바다 CCTV 모아보기</p>
-          <p class="ext-meta">서해 · 남해 · 동해 · 제주 통합 지도</p>
-        </div>
-        <span class="ext-arrow">↗</span>
-      </a>
+  <section id="sec-jp">
+    <div class="section-head">
+      <h2>🇯🇵 일본 바다 · 노을 라이브</h2>
+      <span>24시간 실시간 유튜브 영상</span>
     </div>
+    <div id="jpLiveMount" class="yt-grid"></div>
+  </section>
+
+  <section id="sec-photos">
+    <div class="section-head">
+      <h2>📸 국내 서해·해남 해변 사진</h2>
+      <span id="updatedAt">불러오는 중...</span>
+    </div>
+    <div id="photoMount" class="photo-grid"></div>
   </section>
 
   <p class="footnote">
-    사진 출처: 해양수산부 연안포털 · 영상 출처: 유튜브 ‘부안 붉은노을 라이브’.
-    기상·점검 사정에 따라 화면이 일시 지연되거나 멈출 수 있으며, 참고용으로 이용해 주세요.
-    추후 일본·해외 바다·일출·해넘이 라이브 캠도 추가될 예정이에요.
+    유튜브 라이브 출처: 부안 붉은노을 라이브, GiGAeyes Live TV, Busan Haeundae Live, 속초바다, 강원고성군, JAYRYU, Transit Café(오키나와).
+    해변 사진 출처: 해양수산부 연안포털(해변 안전 감시용이라 백사장 방향 각도가 많아요).
+    현지 기상·점검 사정에 따라 일부 라이브는 잠시 끊기거나 쉬어 갈 수 있습니다.
   </p>
 </div>
 
@@ -358,7 +361,7 @@
         <h3 id="modalTitle" class="modal-title"></h3>
         <p id="modalSub" class="modal-sub"></p>
       </div>
-      <div class="modal-actions">
+      <div class="actions">
         <a id="modalRaw" class="btn" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;">원본 열기</a>
         <button id="modalClose" class="btn" type="button">닫기</button>
       </div>
@@ -370,24 +373,66 @@
 </div>
 
 <script>
-  const MOF_BASE = "https://coast.mof.go.kr/serviceGateway.jsp?http://10.176.62.134:9001/tilemapApi.do?url=http://220.95.232.18:8080/img/";
-  const CAMS = [
-    { id: "kkotji", name: "꽃지해수욕장", region: "충남 태안", note: "할미·할아비바위 일몰 명소 · 12/31 해넘이 17:27", featured: true, img: "78_0.jpg" },
-    { id: "mallipo", name: "만리포해수욕장", region: "충남 태안", note: "서해 3대 해변", featured: false, img: "79_0.jpg" },
-    { id: "daecheon", name: "대천해수욕장", region: "충남 보령", note: "넓은 수평선 노을", featured: false, img: "63_0.jpg" },
-    { id: "seonyudo", name: "선유도해수욕장", region: "전북 군산", note: "고군산군도 낙조", featured: false, img: "61_0.jpg" },
-    { id: "bangameori", name: "방아머리해변", region: "경기 안산 대부도", note: "수도권 서해 일몰", featured: false, img: "72_0.jpg" },
-    { id: "daegwang", name: "대광해수욕장", region: "전남 신안 임자도", note: "탁 트인 서남해", featured: false, img: "71_0.jpg" },
-    { id: "daebandong", name: "목포 대반동 해변", region: "전남 목포 · 해남 인근", note: "해남 땅끝 인근 · 12/31 해넘이 17:34", featured: false, img: "85_0.jpg" }
+  const KR_LIVES = [
+    { id: "XpaiUwKYc8w", name: "부안 변산해수욕장 · 붉은노을", region: "전북 부안 · 서해 노을", note: "탁 트인 서해 수평선과 붉은 석양" },
+    { id: "r06QHbh05qM", name: "포항 호미곶 해맞이광장", region: "경북 포항 · 동해 일출", note: "상생의 손 뒤로 뜨는 동해 일출" },
+    { id: "ZddW7k1ZXr4", name: "강릉 강문해변", region: "강원 강릉 · 동해 수평선", note: "동해 수평선 일출과 파도" },
+    { id: "udRDI1uDdvQ", name: "제주 성산일출봉", region: "제주 서귀포 · 일출 명소", note: "하늘·구름·바다 한눈에" },
+    { id: "NZBNrD99jXI", name: "부산 해운대해수욕장", region: "부산 · 남동해 바다", note: "넓은 해운대 수평선과 하늘" },
+    { id: "fehpiqUmdl0", name: "속초 바다", region: "강원 속초 · 동해", note: "시원한 동해 수평선" },
+    { id: "ugHpUVQW9Js", name: "여수 오동도 바다", region: "전남 여수 · 남해", note: "남해 바다와 등대 풍경" },
+    { id: "0pip1gedc8A", name: "부산 광안리 · 광안대교", region: "부산 · 야경·노을", note: "광안대교와 바다 하늘" }
   ];
+
+  const JP_LIVES = [
+    { id: "PLV_npjm-e4", name: "오키나와 차탄 미야기 해안", region: "일본 오키나와 · 선셋", note: "Transit Café 24시간 바다·석양 라이브" }
+  ];
+
+  const MOF_BASE = "https://coast.mof.go.kr/serviceGateway.jsp?http://10.176.62.134:9001/tilemapApi.do?url=http://220.95.232.18:8080/img/";
+  const PHOTO_CAMS = [
+    { id: "kkotji", name: "꽃지해수욕장", region: "충남 태안", note: "12/31 해넘이 17:27", img: "78_0.jpg" },
+    { id: "mallipo", name: "만리포해수욕장", region: "충남 태안", note: "서해 3대 해변", img: "79_0.jpg" },
+    { id: "daecheon", name: "대천해수욕장", region: "충남 보령", note: "보령 해변", img: "63_0.jpg" },
+    { id: "seonyudo", name: "선유도해수욕장", region: "전북 군산", note: "고군산군도", img: "61_0.jpg" },
+    { id: "bangameori", name: "방아머리해변", region: "경기 안산 대부도", note: "수도권 서해", img: "72_0.jpg" },
+    { id: "daebandong", name: "목포 대반동 해변", region: "전남 목포 · 해남 인근", note: "12/31 해넘이 17:34", img: "85_0.jpg" }
+  ];
+
+  function renderLives(mountId, items) {
+    const mount = document.getElementById(mountId);
+    mount.innerHTML = "";
+    for (const item of items) {
+      const card = document.createElement("article");
+      card.className = "yt-card";
+      card.innerHTML = `
+        <div class="yt-wrap">
+          <iframe
+            loading="lazy"
+            src="https://www.youtube.com/embed/${item.id}?rel=0"
+            title="${item.name}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <p class="card-region">${item.region}</p>
+            <h3 class="card-name">${item.name}</h3>
+            <p class="card-note">${item.note}</p>
+          </div>
+          <span class="live-tag"><span class="live-dot"></span>LIVE</span>
+        </div>
+      `;
+      mount.appendChild(card);
+    }
+  }
 
   let autoOn = true;
   let timerId = null;
   let currentTs = Date.now();
   let activeCam = null;
 
-  const featuredMount = document.getElementById("featuredMount");
-  const gridMount = document.getElementById("gridMount");
+  const photoMount = document.getElementById("photoMount");
   const updatedAt = document.getElementById("updatedAt");
   const autoBtn = document.getElementById("autoBtn");
   const refreshBtn = document.getElementById("refreshBtn");
@@ -399,48 +444,40 @@
   const modalClose = document.getElementById("modalClose");
 
   function fmtTime(d) {
-    const hh = String(d.getHours()).padStart(2, "0");
-    const mm = String(d.getMinutes()).padStart(2, "0");
-    const ss = String(d.getSeconds()).padStart(2, "0");
-    return `${hh}:${mm}:${ss} 갱신`;
+    return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}:${String(d.getSeconds()).padStart(2, "0")} 갱신`;
   }
 
   function camUrl(cam, ts) {
     return `${MOF_BASE}${cam.img}?t=${ts}`;
   }
 
-  function makeCard(cam, featured) {
-    const card = document.createElement("article");
-    card.className = featured ? "featured-card" : "cam-card";
-    card.innerHTML = `
-      <div class="cam-media ${featured ? "" : "square-ish"}" data-cam-media="${cam.id}">
-        <span class="cam-badge">${featured ? "대표 해넘이" : "실시간"}</span>
-        <div class="cam-fallback">화면 불러오는 중...</div>
-        <img alt="${cam.name} 실시간 CCTV" data-cam-img="${cam.id}" referrerpolicy="no-referrer">
-      </div>
-      <div class="cam-body">
-        <p class="cam-region">${cam.region}</p>
-        <h2 class="cam-name">${cam.name}</h2>
-        ${cam.note ? `<p class="cam-note">${cam.note}</p>` : ""}
-      </div>
-    `;
-    card.addEventListener("click", () => openModal(cam));
-    return card;
-  }
-
-  function render() {
-    featuredMount.innerHTML = "";
-    gridMount.innerHTML = "";
-    for (const cam of CAMS) {
-      if (cam.featured) featuredMount.appendChild(makeCard(cam, true));
-      else gridMount.appendChild(makeCard(cam, false));
+  function renderPhotos() {
+    photoMount.innerHTML = "";
+    for (const cam of PHOTO_CAMS) {
+      const card = document.createElement("article");
+      card.className = "cam-card";
+      card.innerHTML = `
+        <div class="cam-media" data-cam-media="${cam.id}">
+          <div class="cam-fallback">화면 불러오는 중...</div>
+          <img alt="${cam.name} CCTV" data-cam-img="${cam.id}" referrerpolicy="no-referrer">
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <p class="card-region">${cam.region}</p>
+            <h3 class="card-name">${cam.name}</h3>
+            <p class="card-note">${cam.note}</p>
+          </div>
+        </div>
+      `;
+      card.addEventListener("click", () => openModal(cam));
+      photoMount.appendChild(card);
     }
   }
 
-  function refreshAll() {
+  function refreshPhotos() {
     currentTs = Date.now();
     updatedAt.textContent = fmtTime(new Date());
-    for (const cam of CAMS) {
+    for (const cam of PHOTO_CAMS) {
       const img = document.querySelector(`img[data-cam-img="${cam.id}"]`);
       if (!img) continue;
       const wrap = img.closest(".cam-media");
@@ -451,7 +488,7 @@
       };
       img.onerror = () => {
         wrap.classList.remove("ready");
-        fallback.innerHTML = `불러오기 지연 · <a href="${MOF_BASE}${cam.img}" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;margin-left:4px;">원본 보기</a>`;
+        fallback.innerHTML = `지연 · <a href="${MOF_BASE}${cam.img}" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;">원본</a>`;
       };
       img.src = camUrl(cam, currentTs);
     }
@@ -463,7 +500,7 @@
   function openModal(cam) {
     activeCam = cam;
     modalTitle.textContent = cam.name;
-    modalSub.textContent = `${cam.region}${cam.note ? " · " + cam.note : ""}`;
+    modalSub.textContent = `${cam.region} · ${cam.note}`;
     modalImg.src = camUrl(cam, currentTs);
     modalRaw.href = MOF_BASE + cam.img;
     modal.classList.add("open");
@@ -475,30 +512,36 @@
   }
 
   function resetTimer() {
-    if (timerId) {
-      clearInterval(timerId);
-      timerId = null;
-    }
-    if (autoOn) {
-      timerId = setInterval(refreshAll, 120000);
-    }
+    if (timerId) clearInterval(timerId);
+    timerId = autoOn ? setInterval(refreshPhotos, 120000) : null;
   }
+
+  document.querySelectorAll(".chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      const f = chip.dataset.filter;
+      document.getElementById("sec-kr").classList.toggle("hidden", f !== "all" && f !== "kr-live");
+      document.getElementById("sec-jp").classList.toggle("hidden", f !== "all" && f !== "jp-live");
+      document.getElementById("sec-photos").classList.toggle("hidden", f !== "all" && f !== "photos");
+    });
+  });
 
   autoBtn.addEventListener("click", () => {
     autoOn = !autoOn;
     autoBtn.classList.toggle("toggle-on", autoOn);
-    autoBtn.textContent = autoOn ? "자동 2분" : "자동 꺼짐";
+    autoBtn.textContent = autoOn ? "사진 자동 2분" : "자동 꺼짐";
     resetTimer();
   });
 
-  refreshBtn.addEventListener("click", refreshAll);
+  refreshBtn.addEventListener("click", refreshPhotos);
   modalClose.addEventListener("click", closeModal);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeModal();
-  });
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
 
-  render();
-  refreshAll();
+  renderLives("krLiveMount", KR_LIVES);
+  renderLives("jpLiveMount", JP_LIVES);
+  renderPhotos();
+  refreshPhotos();
   resetTimer();
 </script>
 </body>
