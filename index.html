@@ -330,17 +330,26 @@
 
   <nav class="filter-bar" aria-label="지역 선택">
     <button class="chip active" data-filter="all" type="button">전체 보기</button>
-    <button class="chip" data-filter="kr-live" type="button">🇰🇷 한국 수평선·일출</button>
+    <button class="chip" data-filter="kr-sunset" type="button">🌇 한국 수평선·일몰</button>
+    <button class="chip" data-filter="kr-sunrise" type="button">🌅 한국 동해·제주 일출</button>
     <button class="chip" data-filter="jp-live" type="button">🇯🇵 일본 바다·노을</button>
     <button class="chip" data-filter="photos" type="button">📸 서해 해변 사진</button>
   </nav>
 
-  <section id="sec-kr">
+  <section id="sec-kr-sunset">
     <div class="section-head">
-      <h2>🇰🇷 한국 수평선 · 일출 · 노을 라이브</h2>
+      <h2>🌇 한국 수평선 · 일몰 라이브 (서해)</h2>
       <span>24시간 실시간 유튜브 영상</span>
     </div>
-    <div id="krLiveMount" class="yt-grid"></div>
+    <div id="krSunsetMount" class="yt-grid"></div>
+  </section>
+
+  <section id="sec-kr-sunrise">
+    <div class="section-head">
+      <h2>🌅 한국 수평선 · 일출 라이브 (동해·제주)</h2>
+      <span>24시간 실시간 유튜브 영상</span>
+    </div>
+    <div id="krSunriseMount" class="yt-grid"></div>
   </section>
 
   <section id="sec-jp">
@@ -386,8 +395,11 @@
 </div>
 
 <script>
-  const KR_LIVES = [
-    { id: "XpaiUwKYc8w", name: "부안 변산해수욕장 · 붉은노을", region: "전북 부안 · 서해 노을", note: "탁 트인 서해 수평선과 붉은 석양" },
+  const KR_SUNSET_LIVES = [
+    { id: "XpaiUwKYc8w", name: "부안 변산해수욕장 · 붉은노을", region: "전북 부안 · 서해 일몰", note: "탁 트인 서해 수평선과 붉은 석양" }
+  ];
+
+  const KR_SUNRISE_LIVES = [
     { id: "r06QHbh05qM", name: "포항 호미곶 해맞이광장", region: "경북 포항 · 동해 일출", note: "상생의 손 뒤로 뜨는 동해 일출" },
     { id: "udRDI1uDdvQ", name: "제주 성산일출봉", region: "제주 서귀포 · 일출 명소", note: "하늘·구름·바다 한눈에" },
     { id: "fehpiqUmdl0", name: "속초 바다", region: "강원 속초 · 동해", note: "시원한 동해 수평선" }
@@ -530,7 +542,8 @@
       document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
       chip.classList.add("active");
       const f = chip.dataset.filter;
-      document.getElementById("sec-kr").classList.toggle("hidden", f !== "all" && f !== "kr-live");
+      document.getElementById("sec-kr-sunset").classList.toggle("hidden", f !== "all" && f !== "kr-sunset");
+      document.getElementById("sec-kr-sunrise").classList.toggle("hidden", f !== "all" && f !== "kr-sunrise");
       document.getElementById("sec-jp").classList.toggle("hidden", f !== "all" && f !== "jp-live");
       document.getElementById("sec-photos").classList.toggle("hidden", f !== "all" && f !== "photos");
     });
@@ -547,7 +560,8 @@
   modalClose.addEventListener("click", closeModal);
   modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
 
-  renderLives("krLiveMount", KR_LIVES);
+  renderLives("krSunsetMount", KR_SUNSET_LIVES);
+  renderLives("krSunriseMount", KR_SUNRISE_LIVES);
   renderLives("jpLiveMount", JP_LIVES);
   renderPhotos();
   refreshPhotos();
